@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>المشروبات الساقعة | ليالي كافيه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #c49a6c;
+      --primary-dark: #a67c52;
+      --dark: #1a1a1a;
+      --light: #f8f5f1;
+      --card: #ffffff;
+      --border: #e8dfd6;
+      --muted: #7a6f66;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 70px 20px 50px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 28px;
+      text-decoration: none;
+      color: var(--primary-dark);
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .back-link:hover {
+      color: var(--dark);
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .page-header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .category {
+      background: var(--card);
+      border-radius: 22px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.07);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .category-title {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 18px 24px;
+    }
+
+    .category-title h2 {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    .category-title p {
+      opacity: 0.95;
+      font-size: 0.95rem;
+    }
+
+    .menu-head {
+      display: grid;
+      grid-template-columns: 1fr 120px 1fr;
+      align-items: center;
+      padding: 14px 24px;
+      background: #f5eee7;
+      font-weight: 700;
+      color: #5e4b3f;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-head .ar {
+      text-align: right;
+    }
+
+    .menu-head .price {
+      text-align: center;
+    }
+
+    .menu-head .en {
+      text-align: left;
+      direction: ltr;
+    }
+
+    .menu-row {
+      display: grid;
+      grid-template-columns: 1fr 120px 1fr;
+      align-items: center;
+      padding: 16px 24px;
+      border-bottom: 1px solid #f0e7de;
+      transition: 0.25s;
+    }
+
+    .menu-row:hover {
+      background: #fcfaf7;
+    }
+
+    .menu-row:last-child {
+      border-bottom: none;
+    }
+
+    .menu-row .ar {
+      text-align: right;
+      font-size: 1.03rem;
+      font-weight: 600;
+    }
+
+    .menu-row .price {
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .menu-row .en {
+      text-align: left;
+      direction: ltr;
+      font-size: 1rem;
+      color: #3f3a36;
+      font-weight: 500;
+    }
+
+    .note {
+      margin-top: 4px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 28px;
+      padding: 18px 20px;
+      background: #efe6dc;
+      color: #5e4b3f;
+      border-radius: 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    @media (max-width: 768px) {
+      .menu-head,
+      .menu-row {
+        grid-template-columns: 1fr 85px 1fr;
+        gap: 10px;
+        padding: 14px 12px;
+      }
+
+      .menu-row .ar,
+      .menu-row .en,
+      .menu-row .price {
+        font-size: 0.92rem;
+      }
+
+      .note {
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .menu-head {
+        display: none;
+      }
+
+      .menu-row {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 18px 16px;
+      }
+
+      .menu-row .ar,
+      .menu-row .price,
+      .menu-row .en {
+        text-align: center;
+      }
+
+      .menu-row .en {
+        direction: ltr;
+      }
+
+      .menu-row .price {
+        margin: 6px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <a href="index.html" class="back-link">← الرجوع للرئيسية</a>
+
+    <div class="page-header">
+      <h1>المشروبات الساقعة</h1>
+    </div>
+
+    <!-- Soft Drinks -->
+    <div class="category">
+      <div class="category-title">
+        <h2>مشروبات غازية | Soft Drinks</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row"><div class="ar">بيبسى</div><div class="price">45</div><div class="en">Pepsi</div></div>
+      <div class="menu-row"><div class="ar">بيبسى دايت</div><div class="price">45</div><div class="en">Pepsi Diet</div></div>
+      <div class="menu-row"><div class="ar">سفن</div><div class="price">45</div><div class="en">Seven</div></div>
+      <div class="menu-row"><div class="ar">سفن دايت</div><div class="price">45</div><div class="en">Seven Diet</div></div>
+      <div class="menu-row"><div class="ar">اسبرايت</div><div class="price">45</div><div class="en">Sprite</div></div>
+      <div class="menu-row"><div class="ar">شويبس</div><div class="price">45</div><div class="en">Schweppes</div></div>
+      <div class="menu-row"><div class="ar">فيروز</div><div class="price">50</div><div class="en">Fayrouz</div></div>
+      <div class="menu-row"><div class="ar">بيريل</div><div class="price">50</div><div class="en">Birell</div></div>
+      <div class="menu-row"><div class="ar">كوكاكولا</div><div class="price">45</div><div class="en">Coca Cola</div></div>
+      <div class="menu-row"><div class="ar">V كولا</div><div class="price">50</div><div class="en">V Cola</div></div>
+      <div class="menu-row"><div class="ar">ميرندا برتقال</div><div class="price">45</div><div class="en">Mirinda Orange</div></div>
+      <div class="menu-row"><div class="ar">فانتا برتقال</div><div class="price">45</div><div class="en">Fanta Orange</div></div>
+      <div class="menu-row"><div class="ar">ريدبول</div><div class="price">110</div><div class="en">Red Bull</div></div>
+      <div class="menu-row"><div class="ar">مياه ص</div><div class="price">25</div><div class="en">Water S</div></div>
+      <div class="menu-row"><div class="ar">مياه فواره</div><div class="price">55</div><div class="en">Sparkling Water</div></div>
+    </div>
+
+    <!-- Milkshake -->
+    <div class="category">
+      <div class="category-title">
+        <h2>ميلك تشيك | Milk Shake</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row"><div class="ar">ميلك تشيك كورتا فسدق موز</div><div class="price">140</div><div class="en">Pistachio Banana Curry Milkshake</div></div>
+      <div class="menu-row"><div class="ar">ميلك تشيك سنيكرز</div><div class="price">125</div><div class="en">Snickers Milkshake</div></div>
+      <div class="menu-row"><div class="ar">ميلك تشيك اوريو</div><div class="price">125</div><div class="en">Oreo Milkshake</div></div>
+      <div class="menu-row"><div class="ar">ميلك تشيك كيت كات</div><div class="price">125</div><div class="en">Kit Kat Milkshake</div></div>
+      <div class="menu-row"><div class="ar">ميلك تشيك هوهوز</div><div class="price">115</div><div class="en">HoHos Milkshake</div></div>
+      <div class="menu-row"><div class="ar">ميلك تشيك لوتس</div><div class="price">135</div><div class="en">Lotus Milkshake</div></div>
+      <div class="menu-row"><div class="ar">ميلك تشيك فسدق</div><div class="price">135</div><div class="en">Pistachio Milkshake</div></div>
+      <div class="menu-row"><div class="ar">ميلك تشيك شوكولت</div><div class="price">110</div><div class="en">Chocolate Milkshake</div></div>
+      <div class="menu-row"><div class="ar">ميلك تشيك مانجو</div><div class="price">110</div><div class="en">Mango Milkshake</div></div>
+      <div class="menu-row"><div class="ar">ميلك تشيك فراوله</div><div class="price">110</div><div class="en">Strawberry Milkshake</div></div>
+      <div class="menu-row"><div class="ar">ميلك تشيك فانيليا</div><div class="price">110</div><div class="en">Vanilla Milkshake</div></div>
+      <div class="menu-row"><div class="ar">ميلك تشيك بلوبيري</div><div class="price">110</div><div class="en">Blueberry Milkshake</div></div>
+      <div class="menu-row"><div class="ar">ميلك تشيك كراميل</div><div class="price">110</div><div class="en">Caramel Milkshake</div></div>
+      <div class="menu-row"><div class="ar">ميلك تشيك زبادي توت</div><div class="price">115</div><div class="en">Blueberry Yogurt Milkshake</div></div>
+      <div class="menu-row"><div class="ar">ميلك تشيك نوتيلا</div><div class="price">135</div><div class="en">Nutella Milkshake</div></div>
+    </div>
+
+    <!-- Yogurt -->
+    <div class="category">
+      <div class="category-title">
+        <h2>زبادي | Yogurt</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row"><div class="ar">زبادي عسل</div><div class="price">80</div><div class="en">Honey Yogurt</div></div>
+      <div class="menu-row"><div class="ar">زبادي مانجو</div><div class="price">92</div><div class="en">Mango Yogurt</div></div>
+      <div class="menu-row"><div class="ar">زبادي فراوله</div><div class="price">91</div><div class="en">Strawberry Yogurt</div></div>
+      <div class="menu-row"><div class="ar">زبادي بلوبيري</div><div class="price">90</div><div class="en">Blueberry Yogurt</div></div>
+      <div class="menu-row"><div class="ar">زبادي خوخ</div><div class="price">90</div><div class="en">Peach Yogurt</div></div>
+      <div class="menu-row">
+        <div class="ar">
+          زبادي كورتا
+          <div class="note">(زبادي - مانجو - فراوله - باشون فروت - عسل)</div>
+        </div>
+        <div class="price">125</div>
+        <div class="en">
+          Corta Yogurt
+          <div class="note">(Yogurt - Mango - Strawberry - Passion Fruit - Honey)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Frappe -->
+    <div class="category">
+      <div class="category-title">
+        <h2>فرايه | Frappe</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row"><div class="ar">فارتشينو كلاسيك</div><div class="price">95</div><div class="en">Classic Frappuccino</div></div>
+      <div class="menu-row"><div class="ar">فرايه موكا</div><div class="price">90</div><div class="en">Mocha Frappuccino</div></div>
+      <div class="menu-row"><div class="ar">فرايه شوكلت</div><div class="price">90</div><div class="en">Chocolate Frappuccino</div></div>
+      <div class="menu-row"><div class="ar">فرايه اسنيكرز او كيت كات</div><div class="price">120</div><div class="en">Snickers or Kit Kat Frappuccino</div></div>
+      <div class="menu-row">
+        <div class="ar">
+          فارتشينو فلتر
+          <div class="note">(بندق - كراميل - فانيلا - شوكلت)</div>
+        </div>
+        <div class="price">110</div>
+        <div class="en">
+          Potato, Dates, Banana (Seasonal)
+          <div class="note">(Potato with bananas, dates, and caramel sauce)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ice Tea -->
+    <div class="category">
+      <div class="category-title">
+        <h2>ايس تى | Ice Tea</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row"><div class="ar">ايس تى خوخ</div><div class="price">70</div><div class="en">Ice Tea Peach</div></div>
+      <div class="menu-row"><div class="ar">ايس تى ليمون نعناع</div><div class="price">70</div><div class="en">Ice Tea Lemon Mint</div></div>
+      <div class="menu-row"><div class="ar">ايس تى بلوبيرى</div><div class="price">70</div><div class="en">Ice Tea Blueberry</div></div>
+      <div class="menu-row"><div class="ar">ايس تى فراوله</div><div class="price">70</div><div class="en">Ice Tea Strawberry</div></div>
+    </div>
+
+    <!-- Smoothie -->
+    <div class="category">
+      <div class="category-title">
+        <h2>سموزي | Smoothie</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row"><div class="ar">سموزي ميكس بيري</div><div class="price">105</div><div class="en">Mixed Berry Smoothie</div></div>
+      <div class="menu-row"><div class="ar">سموزي مانجو باشون فروت</div><div class="price">110</div><div class="en">Mango Passion Fruit Smoothie</div></div>
+      <div class="menu-row"><div class="ar">سموزي فراوله موز</div><div class="price">125</div><div class="en">Strawberry Banana Smoothie</div></div>
+      <div class="menu-row"><div class="ar">سموزي مانجو كيوي</div><div class="price">125</div><div class="en">Mango Kiwi Smoothie</div></div>
+      <div class="menu-row"><div class="ar">سموزي مانجو خوخ</div><div class="price">115</div><div class="en">Mango Peach Smoothie</div></div>
+      <div class="menu-row"><div class="ar">سموزي كيوي اناناس</div><div class="price">120</div><div class="en">Kiwi Pineapple Smoothie</div></div>
+      <div class="menu-row"><div class="ar">سموزي بطيخ</div><div class="price">105</div><div class="en">Watermelon Smoothie</div></div>
+      <div class="menu-row"><div class="ar">سموزي بطيخ نعناع</div><div class="price">110</div><div class="en">Watermelon Mint Smoothie</div></div>
+      <div class="menu-row"><div class="ar">سموزي كانتالوب</div><div class="price">105</div><div class="en">Cantaloupe Smoothie</div></div>
+      <div class="menu-row"><div class="ar">سموزي بلوبيري</div><div class="price">105</div><div class="en">Blueberry Smoothie</div></div>
+      <div class="menu-row"><div class="ar">سموزي فراوله</div><div class="price">95</div><div class="en">Strawberry Smoothie</div></div>
+      <div class="menu-row"><div class="ar">سموزي مانجو</div><div class="price">100</div><div class="en">Mango Smoothie</div></div>
+      <div class="menu-row"><div class="ar">سموزي ليمون</div><div class="price">90</div><div class="en">Lemon Smoothie</div></div>
+      <div class="menu-row"><div class="ar">سموزي ليمون نعناع فريش</div><div class="price">95</div><div class="en">Lemon Mint Fresh Smoothie</div></div>
+      <div class="menu-row"><div class="ar">سموزي بلح موز</div><div class="price">95</div><div class="en">Date Banana Smoothie</div></div>
+      <div class="menu-row"><div class="ar">سموزي كيوي</div><div class="price">120</div><div class="en">Kiwi Smoothie</div></div>
+      <div class="menu-row"><div class="ar">سموزي خوخ</div><div class="price">105</div><div class="en">Peach Smoothie</div></div>
+      <div class="menu-row"><div class="ar">سموزي اناناس</div><div class="price">105</div><div class="en">Pineapple Smoothie</div></div>
+    </div>
+
+    <!-- Ice Cream -->
+    <div class="category">
+      <div class="category-title">
+        <h2>أيس كريم | Ice Cream</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row"><div class="ar">٢ بوله من اختيارك</div><div class="price">80</div><div class="en">2 Scoops of Your Choice</div></div>
+      <div class="menu-row"><div class="ar">٣ بوله من اختيارك</div><div class="price">100</div><div class="en">3 Scoops of Your Choice</div></div>
+
+      <div class="menu-row">
+        <div class="ar">
+          اسنيكرز ايس كريم
+          <div class="note">(٢ بوله شوكولت - بوله كراميل - قطع سنيكرز)</div>
+        </div>
+        <div class="price">155</div>
+        <div class="en">
+          Snickers Ice Cream
+          <div class="note">(2 scoops Chocolate - 1 scoop Caramel - Snickers pieces)</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          كيت كات ايس كريم
+          <div class="note">(٢ بوله شوكولت - بوله فانيليا - قطع كيت كات)</div>
+        </div>
+        <div class="price">150</div>
+        <div class="en">
+          Kit Kat Ice Cream
+          <div class="note">(2 scoops Chocolate - 1 scoop Vanilla - Kit Kat pieces)</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          بنانا اسبلت هوهوز موز
+          <div class="note">(٣ بوله ايس كريم - موز - هوهوز - كونو)</div>
+        </div>
+        <div class="price">135</div>
+        <div class="en">
+          Banana Split HoHos Banana
+          <div class="note">(3 scoops Ice Cream - Banana - HoHos - Cone)</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          اوريو مادنس
+          <div class="note">(٣ بوله ايس كريم فانيليا - بسكوت اوريو - صوص شوكولت - كونو)</div>
+        </div>
+        <div class="price">125</div>
+        <div class="en">
+          Oreo Madness
+          <div class="note">(3 scoops Vanilla Ice Cream - Oreo cookies - Chocolate sauce - Cone)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fresh Juice -->
+    <div class="category">
+      <div class="category-title">
+        <h2>عصير فريش | Fresh Juice</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row"><div class="ar">مانجو</div><div class="price">90</div><div class="en">Mango</div></div>
+      <div class="menu-row"><div class="ar">افوكادو</div><div class="price">140</div><div class="en">Avocado</div></div>
+      <div class="menu-row"><div class="ar">جوافه</div><div class="price">90</div><div class="en">Guava</div></div>
+      <div class="menu-row"><div class="ar">فراوله</div><div class="price">90</div><div class="en">Strawberry</div></div>
+      <div class="menu-row"><div class="ar">برتقال</div><div class="price">90</div><div class="en">Orange</div></div>
+      <div class="menu-row"><div class="ar">جوافه نعناع</div><div class="price">95</div><div class="en">Guava Mint</div></div>
+      <div class="menu-row"><div class="ar">جوافه لبن</div><div class="price">95</div><div class="en">Guava Milk</div></div>
+      <div class="menu-row"><div class="ar">كيوى</div><div class="price">110</div><div class="en">Kiwi</div></div>
+      <div class="menu-row"><div class="ar">خوخ</div><div class="price">95</div><div class="en">Peach</div></div>
+      <div class="menu-row"><div class="ar">اناناس</div><div class="price">95</div><div class="en">Pineapple</div></div>
+      <div class="menu-row"><div class="ar">ليمون</div><div class="price">88</div><div class="en">Lemon</div></div>
+      <div class="menu-row"><div class="ar">ليمون نعناع</div><div class="price">92</div><div class="en">Lemon Mint</div></div>
+      <div class="menu-row"><div class="ar">موز باللبن</div><div class="price">95</div><div class="en">Banana with Milk</div></div>
+      <div class="menu-row"><div class="ar">بطيخ موسمى</div><div class="price">95</div><div class="en">Seasonal Watermelon</div></div>
+      <div class="menu-row"><div class="ar">بطيخ نعناع موسمى</div><div class="price">100</div><div class="en">Seasonal Mint Watermelon</div></div>
+      <div class="menu-row"><div class="ar">كانتالوب موسمى</div><div class="price">100</div><div class="en">Seasonal Cantaloupe</div></div>
+      <div class="menu-row"><div class="ar">بلح موسمى</div><div class="price">100</div><div class="en">Seasonal Dates</div></div>
+    </div>
+
+    <!-- Ice Coffee -->
+    <div class="category">
+      <div class="category-title">
+        <h2>ايس كوفي | Ice Coffee</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row"><div class="ar">ايس لاتيه تراميسو كورتا</div><div class="price">120</div><div class="en">Ice Latte Tiramisu Corta</div></div>
+      <div class="menu-row"><div class="ar">ايس اسبانش لاتيه</div><div class="price">105</div><div class="en">Ice Spanish Latte</div></div>
+      <div class="menu-row"><div class="ar">ايس لاتيه ميجا</div><div class="price">115</div><div class="en">Mega Ice Latte</div></div>
+      <div class="menu-row"><div class="ar">ايس لاتيه فسدق</div><div class="price">110</div><div class="en">Pistachio Ice Latte</div></div>
+      <div class="menu-row"><div class="ar">ايس موكا</div><div class="price">95</div><div class="en">Ice Mocha</div></div>
+      <div class="menu-row"><div class="ar">ايس شوكولت</div><div class="price">95</div><div class="en">Ice Chocolate</div></div>
+      <div class="menu-row"><div class="ar">ايس لاتيه</div><div class="price">100</div><div class="en">Ice Latte</div></div>
+      <div class="menu-row"><div class="ar">ايس كوفي بلاك</div><div class="price">95</div><div class="en">Ice Coffee Black</div></div>
+      <div class="menu-row"><div class="ar">ايس لاتيه نوتيلا</div><div class="price">110</div><div class="en">Nutella Ice Latte</div></div>
+    </div>
+
+    <div class="footer-note">
+      ALL PRICES ARE SUBJECT TO 12% SERVICE CHARGE &amp; 14% VAT
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>المأكولات | ليالي كافيه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #c49a6c;
+      --primary-dark: #a67c52;
+      --dark: #1a1a1a;
+      --light: #f8f5f1;
+      --card: #ffffff;
+      --border: #e8dfd6;
+      --muted: #7a6f66;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 70px 20px 50px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 28px;
+      text-decoration: none;
+      color: var(--primary-dark);
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .back-link:hover {
+      color: var(--dark);
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .page-header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .category {
+      background: var(--card);
+      border-radius: 22px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.07);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .category-title {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 18px 24px;
+    }
+
+    .category-title h2 {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    .menu-head {
+      display: grid;
+      grid-template-columns: 1fr 120px 1fr;
+      align-items: center;
+      padding: 14px 24px;
+      background: #f5eee7;
+      font-weight: 700;
+      color: #5e4b3f;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-head .ar {
+      text-align: right;
+    }
+
+    .menu-head .price {
+      text-align: center;
+    }
+
+    .menu-head .en {
+      text-align: left;
+      direction: ltr;
+    }
+
+    .menu-row {
+      display: grid;
+      grid-template-columns: 1fr 120px 1fr;
+      align-items: center;
+      padding: 16px 24px;
+      border-bottom: 1px solid #f0e7de;
+      transition: 0.25s;
+    }
+
+    .menu-row:hover {
+      background: #fcfaf7;
+    }
+
+    .menu-row:last-child {
+      border-bottom: none;
+    }
+
+    .menu-row .ar {
+      text-align: right;
+      font-size: 1.03rem;
+      font-weight: 600;
+    }
+
+    .menu-row .price {
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .menu-row .en {
+      text-align: left;
+      direction: ltr;
+      font-size: 1rem;
+      color: #3f3a36;
+      font-weight: 500;
+    }
+
+    .note {
+      margin-top: 4px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 28px;
+      padding: 18px 20px;
+      background: #efe6dc;
+      color: #5e4b3f;
+      border-radius: 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    @media (max-width: 768px) {
+      .menu-head,
+      .menu-row {
+        grid-template-columns: 1fr 85px 1fr;
+        gap: 10px;
+        padding: 14px 12px;
+      }
+
+      .menu-row .ar,
+      .menu-row .en,
+      .menu-row .price {
+        font-size: 0.92rem;
+      }
+
+      .note {
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .menu-head {
+        display: none;
+      }
+
+      .menu-row {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 18px 16px;
+      }
+
+      .menu-row .ar,
+      .menu-row .price,
+      .menu-row .en {
+        text-align: center;
+      }
+
+      .menu-row .en {
+        direction: ltr;
+      }
+
+      .menu-row .price {
+        margin: 6px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <a href="index.html" class="back-link">← الرجوع للرئيسية</a>
+
+    <div class="page-header">
+      <h1>المأكولات</h1>
+    </div>
+
+    <!-- Dessert -->
+    <div class="category">
+      <div class="category-title">
+        <h2>ديزرت | Dessert</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          تشيز كيك
+          <div class="note">(كراميل - شوكولات - فراوله - بلوبيري)</div>
+        </div>
+        <div class="price">125</div>
+        <div class="en">
+          Cheesecake
+          <div class="note">(Caramel, Chocolate, Strawberry, or Blueberry)</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          تشيز كيك
+          <div class="note">(نوتيلا - لوتس - فسدق)</div>
+        </div>
+        <div class="price">140</div>
+        <div class="en">
+          Cheesecake
+          <div class="note">(Nutella, Lotus, or Pistachio)</div>
+        </div>
+      </div>
+
+      <div class="menu-row"><div class="ar">مولتن نوتيلا</div><div class="price">165</div><div class="en">Molten Nutella</div></div>
+      <div class="menu-row"><div class="ar">مولتن شوكلت</div><div class="price">135</div><div class="en">Molten Chocolate</div></div>
+      <div class="menu-row"><div class="ar">هاني كيك</div><div class="price">120</div><div class="en">Honeycake</div></div>
+      <div class="menu-row"><div class="ar">براونز</div><div class="price">125</div><div class="en">Browns</div></div>
+      <div class="menu-row"><div class="ar">كريب هوهوز كورتا</div><div class="price">140</div><div class="en">Crepe Hoho's Corta</div></div>
+
+      <div class="menu-row">
+        <div class="ar">
+          كريب
+          <div class="note">(نوتيلا - فواكه - لوتس - فسدق)</div>
+        </div>
+        <div class="price">130</div>
+        <div class="en">
+          Crepe
+          <div class="note">(Nutella - Fruits - Lotus - Pistachio)</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          وافل
+          <div class="note">(نوتيلا - كراميل - وايت شوكلت - لوتس - فسدق - فواكه)</div>
+        </div>
+        <div class="price">155</div>
+        <div class="en">
+          Waffles
+          <div class="note">(Nutella, Caramel, White Chocolate, Lotus, Pistachio, Fruit)</div>
+        </div>
+      </div>
+
+      <div class="menu-row"><div class="ar">ام على</div><div class="price">110</div><div class="en">Umm Ali</div></div>
+
+      <div class="menu-row">
+        <div class="ar">
+          بطاطا بلح موز (موسمي)
+          <div class="note">(بطاطا مع الموز مع البلح وصوص الكراميل)</div>
+        </div>
+        <div class="price">110</div>
+        <div class="en">
+          Potato, Dates, Banana (Seasonal)
+          <div class="note">(Potato with bananas, dates, and caramel sauce)</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          بطاطا ايس كريم موز (موسمي)
+          <div class="note">(بطاطا مع الايس كريم والموز وصوص من اختيارك)</div>
+        </div>
+        <div class="price">125</div>
+        <div class="en">
+          Potato, Ice Cream, Banana (Seasonal)
+          <div class="note">(Potato with ice cream, bananas, and a sauce of your choice)</div>
+        </div>
+      </div>
+
+      <div class="menu-row"><div class="ar">تراميسيو</div><div class="price">130</div><div class="en">Tiramisu</div></div>
+      <div class="menu-row"><div class="ar">فروت سلد ايس كريم</div><div class="price">145</div><div class="en">Fruit Salad, Ice Cream</div></div>
+    </div>
+
+    <!-- Croissant -->
+    <div class="category">
+      <div class="category-title">
+        <h2>كرواسون | Croissant</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row"><div class="ar">كرواسون ساده</div><div class="price">75</div><div class="en">Plain Croissant</div></div>
+      <div class="menu-row"><div class="ar">كرواسون شوكليت</div><div class="price">90</div><div class="en">Chocolate Croissant</div></div>
+      <div class="menu-row"><div class="ar">كرواسون تركى مدخن</div><div class="price">100</div><div class="en">Smoked Turkish Croissant</div></div>
+      <div class="menu-row"><div class="ar">كرواسون شيدر</div><div class="price">90</div><div class="en">Cheddar Croissant</div></div>
+      <div class="menu-row"><div class="ar">كرواسون نوتيلا</div><div class="price">90</div><div class="en">Nutella Croissant</div></div>
+    </div>
+
+    <!-- Cold Sandwiches -->
+    <div class="category">
+      <div class="category-title">
+        <h2>ساندوتشات بارده | Cold Sandwiches</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          كلوب ساندوتش
+          <div class="note">(التوست الكرسبي مع التركي المدخن والشيدر والبيض)</div>
+        </div>
+        <div class="price">160</div>
+        <div class="en">
+          Club Sandwich
+          <div class="note">(Crispy toast with smoked turkey, cheddar cheese, and eggs)</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          ميكس تشيز
+          <div class="note">(تشكيلة من الجبن وصوص الشيدر والكوكتيل)</div>
+        </div>
+        <div class="price">120</div>
+        <div class="en">
+          Mixed Cheese
+          <div class="note">(A selection of cheeses, cheddar sauce, and cocktail sauce)</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          تونه اسبايسي
+          <div class="note">(قطع التونه مع الخضروات الطازجه والفلفل الحار)</div>
+        </div>
+        <div class="price">155</div>
+        <div class="en">
+          Spicy Tuna
+          <div class="note">(Tuna chunks with fresh vegetables and chili peppers)</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          تركي تشيز
+          <div class="note">(شرائح التركي المدخن مع الجبنه الشيدر والكوكتيل صوص)</div>
+        </div>
+        <div class="price">145</div>
+        <div class="en">
+          Turkey Cheese
+          <div class="note">(Smoked turkey slices with cheddar cheese and cocktail sauce)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hot Sandwiches -->
+    <div class="category">
+      <div class="category-title">
+        <h2>ساندوتشات ساخنه | Hot Sandwiches</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row"><div class="ar">تشيكن كوردن بلو</div><div class="price">155</div><div class="en">Chicken Cordon Bleu</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">الدجاج الفرايد المحشي بالبيف المدخن والجبنه الموزاريلا وصوص الشيدر</div></div><div class="price"></div><div class="en"><div class="note">Fried chicken stuffed with smoked beef, mozzarella cheese, and cheddar sauce</div></div></div>
+
+      <div class="menu-row"><div class="ar">تشيكن رانش</div><div class="price">140</div><div class="en">Chicken Ranch</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">شرائح الدجاج مع البصل والكريمه والاعشاب</div></div><div class="price"></div><div class="en"><div class="note">Chicken strips with onions, cream, and herbs</div></div></div>
+
+      <div class="menu-row"><div class="ar">تشيكن سويت اند ساور</div><div class="price">145</div><div class="en">Sweet and Sour Chicken</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">قطع الدجاج الكريسبي مع الفلفل الالوان والمشروم والسويت اند ساور</div></div><div class="price"></div><div class="en"><div class="note">Crispy chicken pieces with bell peppers, mushrooms, and sweet and sour sauce</div></div></div>
+
+      <div class="menu-row"><div class="ar">تشيكن ليمون</div><div class="price">140</div><div class="en">Chicken Lemon</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">شرائح الدجاج الكريسبي مع المشروم والسويت كورن وصوص الشبت والليمون</div></div><div class="price"></div><div class="en"><div class="note">Crispy chicken strips with mushrooms, sweetcorn, and a dill and lemon sauce</div></div></div>
+
+      <div class="menu-row"><div class="ar">تشيكن كساديا</div><div class="price">165</div><div class="en">Chicken Quesadilla</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">شرائح الدجاج مع المشروم والفلفل والبصل وصوص الباربكيو والجبنه الموزاريلا</div></div><div class="price"></div><div class="en"><div class="note">Chicken strips with mushrooms, peppers, onions, barbecue sauce, and mozzarella cheese</div></div></div>
+
+      <div class="menu-row"><div class="ar">استيك ميكسيكان</div><div class="price">180</div><div class="en">Mexican Steak</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">شرائح البيف مع الفلفل والبصل والطماطم والصوص الحار</div></div><div class="price"></div><div class="en"><div class="note">Beef strips with peppers, onions, tomatoes, and hot sauce</div></div></div>
+
+      <div class="menu-row"><div class="ar">ستيك بوافر</div><div class="price">180</div><div class="en">Beef Steak</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">شرائح البيف مع المشروم وصوص الفلفل البراون والجبنه الموزاريلا</div></div><div class="price"></div><div class="en"><div class="note">Beef slices with mushrooms, brown pepper sauce, and mozzarella cheese</div></div></div>
+
+      <div class="menu-row"><div class="ar">كساديا بيف</div><div class="price">180</div><div class="en">Beef Quesadilla</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">شرائح البيف مع البصل والفلفل والمشروم والموزاريلا وصوص الباربكيو</div></div><div class="price"></div><div class="en"><div class="note">Beef slices with onions, peppers, mushrooms, mozzarella, and barbecue sauce</div></div></div>
+
+      <div class="menu-row"><div class="ar">تشيز برجر</div><div class="price">165</div><div class="en">Cheeseburger</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">قطعه البرجر المشوي مع صوص الشيدر</div></div><div class="price"></div><div class="en"><div class="note">Grilled burger patty with cheddar sauce</div></div></div>
+
+      <div class="menu-row"><div class="ar">برجر كورتا</div><div class="price">180</div><div class="en">Burger C</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">قطعه البرجر المشوي مع البصل المكرمل والمشروم والبيف المدخن والموزاريلا</div></div><div class="price"></div><div class="en"><div class="note">Grilled burger patty with caramelized onions, mushrooms, smoked beef, and mozzarella</div></div></div>
+
+      <div class="menu-row"><div class="ar">اصنافد تشيز برجر</div><div class="price">180</div><div class="en">Cheeseburger Stuffed</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">قطعه البرجر المحشو بالموزاريلا وصوص الشيدر</div></div><div class="price"></div><div class="en"><div class="note">Burger patty stuffed with mozzarella and cheddar sauce</div></div></div>
+
+      <div class="menu-row"><div class="ar">تشيكن برجر</div><div class="price">165</div><div class="en">Chicken Burger</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">الدجاج الكريسبي مع صوص الشيدر</div></div><div class="price"></div><div class="en"><div class="note">Crispy chicken with cheddar sauce</div></div></div>
+    </div>
+
+    <!-- Pizza -->
+    <div class="category">
+      <div class="category-title">
+        <h2>بيتزا | Pizza</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row"><div class="ar">بيتزا فور سيزون</div><div class="price">190</div><div class="en">Four Seasons Pizza</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">صوص البيتزا الإيطالي والجبنه الموزاريلا مع شرائح الدجاج والهوت دوج والميكس تشيز والخضروات</div></div><div class="price"></div><div class="en"><div class="note">Italian pizza sauce, mozzarella cheese, chicken strips, hot dogs, mixed cheese, and vegetables</div></div></div>
+
+      <div class="menu-row"><div class="ar">بيتزا خضروات</div><div class="price">160</div><div class="en">Vegetarian Pizza</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">صوص البيتزا الإيطالي والجبنه الموزاريلا والفلفل الألوان والمشروم وشرائح الزيتون</div></div><div class="price"></div><div class="en"><div class="note">Italian pizza sauce, mozzarella cheese, bell peppers, mushrooms, and sliced olives</div></div></div>
+
+      <div class="menu-row"><div class="ar">بيتزا مارجريتا</div><div class="price">140</div><div class="en">Margherita Pizza</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">صوص البيتزا الإيطالي والجبنه الموزاريلا والريحان</div></div><div class="price"></div><div class="en"><div class="note">Italian pizza sauce, mozzarella cheese, and basil</div></div></div>
+
+      <div class="menu-row"><div class="ar">تشيكن باربكيو</div><div class="price">190</div><div class="en">Chicken BBQ</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">صوص البيتزا الإيطالي والجبنه الموزاريلا مع شرائح الدجاج المشوي وصوص الباربكيو</div></div><div class="price"></div><div class="en"><div class="note">Italian pizza sauce and mozzarella cheese with grilled chicken strips and BBQ sauce</div></div></div>
+
+      <div class="menu-row"><div class="ar">كريسبي رانش</div><div class="price">190</div><div class="en">Crispy Ranch</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">صوص البيتزا الإيطالي والجبنه الموزاريلا مع قطع الدجاج الكريسبي وشرائح الزيتون وصوص الرانش</div></div><div class="price"></div><div class="en"><div class="note">Italian pizza sauce and mozzarella cheese with crispy chicken pieces, sliced olives, and ranch dressing</div></div></div>
+
+      <div class="menu-row"><div class="ar">بيتزا سلامي</div><div class="price">170</div><div class="en">Salami Pizza</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">صوص البيتزا الإيطالي مع شرائح السلامي والفلفل الحار</div></div><div class="price"></div><div class="en"><div class="note">Italian pizza sauce with salami slices and chili peppers</div></div></div>
+
+      <div class="menu-row"><div class="ar">بيتزا هوت دوج</div><div class="price">170</div><div class="en">Hot Dog Pizza</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">صوص البيتزا الإيطالي والجبنه الموزاريلا مع شرائح الهوت دوج والزيتون</div></div><div class="price"></div><div class="en"><div class="note">Italian pizza sauce and mozzarella cheese with hot dog slices and sliced olives</div></div></div>
+
+      <div class="menu-row"><div class="ar">بيتزا سوبر سوبريم</div><div class="price">190</div><div class="en">Super Supreme Pizza</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">صوص البيتزا الإيطالي مع البيف المدخن واللحمه المفرومه وشرائح المشروم وحبيبات الذره الصفراء</div></div><div class="price"></div><div class="en"><div class="note">Italian pizza sauce with millet beef, ground beef, mushroom slices, and corn kernels</div></div></div>
+
+      <div class="menu-row"><div class="ar">بيتزا فواكه البحر</div><div class="price">205</div><div class="en">Seafood Pizza</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">صوص البيتزا الإيطالي مع الجمبري والكاليماري وشرائح الفلفل الألوان</div></div><div class="price"></div><div class="en"><div class="note">Italian pizza sauce with shrimp, calamari, and bell pepper slices</div></div></div>
+
+      <div class="menu-row"><div class="ar">بيتزا ميكس تشيز</div><div class="price">180</div><div class="en">Mixed Cheese Pizza</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">صوص البيتزا الإيطالي والجبنه الموزاريلا مع تشكيلة من الجبن وصوص الكريمه</div></div><div class="price"></div><div class="en"><div class="note">Italian pizza sauce and mozzarella cheese with a selection of cheeses and cream sauce</div></div></div>
+
+      <div class="menu-row"><div class="ar">بيتزا كالزوني</div><div class="price">190</div><div class="en">Calzone Pizza</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">البيتزا المغلقه مع صوص البيتزا الإيطالي والجبنه الموزاريلا واللحوم المدخنه</div></div><div class="price"></div><div class="en"><div class="note">Closed pizza with Italian pizza sauce, mozzarella cheese, and smoked meats</div></div></div>
+
+      <div class="menu-row"><div class="ar">بيتزا برجر</div><div class="price">205</div><div class="en">Burger Pizza</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">صوص البيتزا الإيطالي والجبنه الموزاريلا مع البيف المدخن والبرجر بيف والصوصات المميزه</div></div><div class="price"></div><div class="en"><div class="note">Italian pizza sauce and mozzarella cheese with smoked beef and beef burgers with signature sauces</div></div></div>
+    </div>
+
+    <!-- Pasta -->
+    <div class="category">
+      <div class="category-title">
+        <h2>باستا | Pasta</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row"><div class="ar">بنا اربياتا</div><div class="price">110</div><div class="en">Penne Arrabbiata</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">مكرونه بنا مع الطماطم الشيري والريحان وصوص الارابياتا الحار</div></div><div class="price"></div><div class="en"><div class="note">Penne pasta with cherry tomatoes, basil, and spicy arrabbiata sauce</div></div></div>
+
+      <div class="menu-row"><div class="ar">تشيكن الفريدو</div><div class="price">150</div><div class="en">Chicken Alfredo</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">شرائح الدجاج المشوي مع المشروم وصوص الكريمه والجبنه البارميزان</div></div><div class="price"></div><div class="en"><div class="note">Grilled chicken strips with mushrooms, cream sauce, and Parmesan cheese</div></div></div>
+
+      <div class="menu-row"><div class="ar">باستا كرسبي بيستو</div><div class="price">170</div><div class="en">Crispy Pesto Pasta</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">مكرونه اسباجتي مع صوص الريحان والدجاج الكريسبي والجبنه الموزاريلا</div></div><div class="price"></div><div class="en"><div class="note">Spaghetti with basil sauce, crispy chicken, and mozzarella cheese</div></div></div>
+
+      <div class="menu-row"><div class="ar">باستا بينك صوص</div><div class="price">150</div><div class="en">Pink Sauce Pasta</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">شرائح الدجاج مع البينك صوص والكريمه والجبنه البارميزان</div></div><div class="price"></div><div class="en"><div class="note">Chicken strips with pink sauce, cream, and Parmesan cheese</div></div></div>
+
+      <div class="menu-row"><div class="ar">باستا فواكه البحر</div><div class="price">210</div><div class="en">Seafood Pasta</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">الجمبري والكاليماري المشوي مع صوص الكريمه والشبت والجبنه البارميزان</div></div><div class="price"></div><div class="en"><div class="note">Grilled shrimp and calamari with cream sauce, dill, and Parmesan cheese</div></div></div>
+
+      <div class="menu-row"><div class="ar">اسباجتي بولونيز</div><div class="price">170</div><div class="en">Spaghetti Bolognese</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">صوص البولونيز مع زيت الزيتون والريحان والاسباجتي</div></div><div class="price"></div><div class="en"><div class="note">Bolognese sauce with olive oil, basil, and spaghetti</div></div></div>
+
+      <div class="menu-row"><div class="ar">تشيكن نارجسكو</div><div class="price">175</div><div class="en">Chicken Nargesco</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">شرائح الدجاج مع المشروم وصوص الكريمه والجبنه الموزاريلا والبارميزان</div></div><div class="price"></div><div class="en"><div class="note">Chicken strips with mushrooms, cream sauce, mozzarella cheese, and Parmesan cheese</div></div></div>
+
+      <div class="menu-row"><div class="ar">لازانيا بيف</div><div class="price">180</div><div class="en">Beef Lasagna</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">شرائح اللازانيا مع اللحمه المفرومه وصوص الكريمه والجبنه الموزاريلا</div></div><div class="price"></div><div class="en"><div class="note">Lasagna sheets with ground beef, cream sauce, and mozzarella cheese</div></div></div>
+
+      <div class="menu-row"><div class="ar">باستا استيك بوافر</div><div class="price">190</div><div class="en">Steak Pasta Poivre</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">شرائح البيف مع المشروم وصوص الفلفل البراون والجبنه البارميزان</div></div><div class="price"></div><div class="en"><div class="note">Beef slices with mushrooms, peppercorn sauce, and Parmesan cheese</div></div></div>
+    </div>
+
+    <!-- Meat Dishes -->
+    <div class="category">
+      <div class="category-title">
+        <h2>اطباق اللحوم | Meat Dishes</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row"><div class="ar">بيف كورتا</div><div class="price">415</div><div class="en">Beef Corta</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">الفليه المشوي مع الجمبري والصوص البراون</div></div><div class="price"></div><div class="en"><div class="note">Grilled fillet with shrimp and brown sauce</div></div></div>
+
+      <div class="menu-row">
+        <div class="ar">
+          بيف فيليه
+          <div class="note">الفليه المشوي مع اختيارك من صوص (مشروم - بوافر - روكفور)</div>
+        </div>
+        <div class="price">380</div>
+        <div class="en">
+          Beef Fillet
+          <div class="note">Grilled fillet with your choice of sauce (mushroom, poevre, or Roquefort)</div>
+        </div>
+      </div>
+
+      <div class="menu-row"><div class="ar">ريب اي استيك</div><div class="price">430</div><div class="en">Ribeye Steak</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">قطعه الريب اي المشوي بالتتبيله المميزه</div></div><div class="price"></div><div class="en"><div class="note">Grilled ribeye steak with our signature marinade</div></div></div>
+
+      <div class="menu-row"><div class="ar">ايطاليان بيف</div><div class="price">400</div><div class="en">Italian Beef</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">الفليه المشوي مع الفلفل الالوان والمشروم وصوص الطماطم والجبنه الموزاريلا</div></div><div class="price"></div><div class="en"><div class="note">Grilled fillet with bell peppers, mushrooms, tomato sauce, and mozzarella cheese</div></div></div>
+
+      <div class="menu-row"><div class="ar">بيف استراجانوف</div><div class="price">390</div><div class="en">Beef Stroganoff</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">لحم امبانسيه مع المشروم والفلفل الالوان وصوص البراون والكريمه</div></div><div class="price"></div><div class="en"><div class="note">Beef with mushrooms, bell peppers, brown sauce, and cream</div></div></div>
+
+      <div class="menu-row">
+        <div class="ar">
+          بيكاتا
+          <div class="note">شرائح البتلو مع اختيارك من صوص (ليمون - مشروم - روكفور - بوافر)</div>
+        </div>
+        <div class="price">380</div>
+        <div class="en">
+          Piccata
+          <div class="note">Veal slices with your choice of sauce (lemon, mushroom, Roquefort, or poivrad)</div>
+        </div>
+      </div>
+
+      <div class="menu-row"><div class="ar">اسكالوبى</div><div class="price">380</div><div class="en">Escalope</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">شرائح البتلو الفرايد مع التركي المدخن والجبنه الشيدر وصوص المشروم</div></div><div class="price"></div><div class="en"><div class="note">Fried veal slices with smoked turkey, cheddar cheese, and mushroom sauce</div></div></div>
+
+      <div class="menu-row">
+        <div class="ar"><div class="note">تقدم الأطباق مع 2 من اختيارك (أرز بسمتي - خضار سوتيه - بيوريه - ذرة - بطاطس)</div></div>
+        <div class="price"></div>
+        <div class="en"><div class="note">The dishes are served with 2 of your choice (basmati rice - sautéed vegetables - purée - corn - French fries)</div></div>
+      </div>
+    </div>
+
+    <!-- Chicken Dishes -->
+    <div class="category">
+      <div class="category-title">
+        <h2>اطباق الدجاج | Chicken Dishes</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row"><div class="ar">تشيكن كورتا</div><div class="price">360</div><div class="en">Chicken Corta</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">صدور الدجاج المشوي مع الجمبري الفرايد وصوص الشبت والليمون</div></div><div class="price"></div><div class="en"><div class="note">Grilled chicken breast with fried shrimp and dill and lemon sauce</div></div></div>
+
+      <div class="menu-row"><div class="ar">تشيكن ميكسيكو</div><div class="price">299</div><div class="en">Chicken Mexico</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">شرائح الدجاج مع البصل والفلفل وصوص الطماطم الحار</div></div><div class="price"></div><div class="en"><div class="note">Chicken strips with onions, peppers, and spicy tomato sauce</div></div></div>
+
+      <div class="menu-row"><div class="ar">تشيكن كوردن بلو</div><div class="price">330</div><div class="en">Chicken Cordon Bleu</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">رول الدجاج الفرايد المحشو بالبيف المدخن والجبنه الموزاريلا</div></div><div class="price"></div><div class="en"><div class="note">Fried chicken roll filled with smoked beef and mozzarella cheese</div></div></div>
+
+      <div class="menu-row">
+        <div class="ar">
+          تشيكن جريل
+          <div class="note">صدور الدجاج المشوي مع اختيارك من صوص (المشروم - بوافر - روكفور - ليمون)</div>
+        </div>
+        <div class="price">280</div>
+        <div class="en">
+          Chicken Grill
+          <div class="note">Grilled chicken breasts with your choice of sauce (mushroom, po’ouvre, Roquefort, or lemon)</div>
+        </div>
+      </div>
+
+      <div class="menu-row"><div class="ar">إيطاليان تشيكن</div><div class="price">299</div><div class="en">Italian Chicken</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">صدور الدجاج المشوي مع الفلفل الالوان والمشروم وصوص الطماطم والجبنه الموزاريلا</div></div><div class="price"></div><div class="en"><div class="note">Grilled chicken breasts with bell peppers, mushrooms, tomato sauce, and mozzarella cheese</div></div></div>
+
+      <div class="menu-row"><div class="ar">سويت اند ساور</div><div class="price">320</div><div class="en">Sweet and Sour</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">قطع الدجاج الكريسبي مع الفلفل الالوان والبصل والمشروم والسويت تشيلي</div></div><div class="price"></div><div class="en"><div class="note">Crispy chicken pieces with bell peppers, onions, mushrooms, and sweet chili</div></div></div>
+
+      <div class="menu-row"><div class="ar">تشيكن فرينش</div><div class="price">320</div><div class="en">Chicken French</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">صدور الدجاج مع البصل والاعشاب وصوص المسترده</div></div><div class="price"></div><div class="en"><div class="note">Chicken breast with onions, herbs, and mustard sauce</div></div></div>
+
+      <div class="menu-row">
+        <div class="ar"><div class="note">تقدم الأطباق مع 2 من اختيارك (أرز بسمتي - خضار سوتيه - بيوريه - ذرة - بطاطس)</div></div>
+        <div class="price"></div>
+        <div class="en"><div class="note">The dishes are served with 2 of your choice (basmati rice - sautéed vegetables - purée - corn - French fries)</div></div>
+      </div>
+    </div>
+
+    <!-- Seafood Dishes -->
+    <div class="category">
+      <div class="category-title">
+        <h2>اطباق السي فود | Seafood Dishes</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row"><div class="ar">فرايد فواكه البحر</div><div class="price">430</div><div class="en">Fried Seafood</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">تشكيله من فواكه البحر الفرايد مع صوص الليمون</div></div><div class="price"></div><div class="en"><div class="note">A selection of fried seafood with lemon sauce</div></div></div>
+
+      <div class="menu-row"><div class="ar">طاجن سي فود</div><div class="price">450</div><div class="en">Seafood Casserole</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">السمك المشوي مع الجمبري والكاليماري وصوص الكريمه والشبت والميكس جبن</div></div><div class="price"></div><div class="en"><div class="note">Grilled fish with shrimp, calamari, cream sauce, dill, and mixed cheese</div></div></div>
+
+      <div class="menu-row"><div class="ar">سالمون اند شريمب</div><div class="price">490</div><div class="en">Salmon & Shrimp</div></div>
+      <div class="menu-row"><div class="ar"><div class="note">السالمون المشوي مع الجمبري وصوص المسترده والليمون والشبت</div></div><div class="price"></div><div class="en"><div class="note">Grilled salmon with shrimp and a mustard, lemon, and dill sauce</div></div></div>
+    </div>
+
+    <!-- Fajita -->
+    <div class="category">
+      <div class="category-title">
+        <h2>فاهيتا | Fajita</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row"><div class="ar">فاهيتا فراخ</div><div class="price">299</div><div class="en">Chicken Fajitas</div></div>
+      <div class="menu-row"><div class="ar">فاهيتا لحمه</div><div class="price">370</div><div class="en">Beef Fajitas</div></div>
+      <div class="menu-row"><div class="ar">فاهيتا سي فود</div><div class="price">410</div><div class="en">Seafood Fajitas</div></div>
+      <div class="menu-row">
+        <div class="ar">
+          فاهيتا ميكس
+          <div class="note">(لحمه - فراخ - جمبري)</div>
+        </div>
+        <div class="price">420</div>
+        <div class="en">
+          Mixed Fajitas
+          <div class="note">(Beef - Chicken - Shrimp)</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar"><div class="note">تقدم الأطباق مع 2 من اختيارك (أرز بسمتي - خضار سوتيه - بيوريه - ذرة - بطاطس)</div></div>
+        <div class="price"></div>
+        <div class="en"><div class="note">The dishes are served with 2 of your choice (basmati rice - sautéed vegetables - purée - corn - French fries)</div></div>
+      </div>
+    </div>
+
+    <!-- Oriental -->
+    <div class="category">
+      <div class="category-title">
+        <h2>اورينتال | Oriental</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row"><div class="ar">طاجن ملوخيه بالفراخ</div><div class="price">299</div><div class="en">Chicken Molokhia Casserole</div></div>
+      <div class="menu-row"><div class="ar">طاجن باميه باللحمه</div><div class="price">350</div><div class="en">Okra and Meat Casserole</div></div>
+      <div class="menu-row"><div class="ar">تشيكن اورينتال</div><div class="price">285</div><div class="en">Chicken Oriental</div></div>
+      <div class="menu-row"><div class="ar">ميكس جريل</div><div class="price">450</div><div class="en">Mixed Grill</div></div>
+      <div class="menu-row"><div class="ar">طاجن لحمه بالبصل</div><div class="price">330</div><div class="en">Meat and Onion Casserole</div></div>
+      <div class="menu-row"><div class="ar">فته موزه ضاني</div><div class="price">450</div><div class="en">Fatteh Moza Dhani</div></div>
+      <div class="menu-row"><div class="ar">طاسه سجق</div><div class="price">190</div><div class="en">Sausage Casserole</div></div>
+      <div class="menu-row"><div class="ar">طاسه كبدة</div><div class="price">180</div><div class="en">Liver Casserole</div></div>
+      <div class="menu-row"><div class="ar">حواوشي بيف</div><div class="price">175</div><div class="en">Beef Hawawshi</div></div>
+
+      <div class="menu-row">
+        <div class="ar">
+          حواوشي كورتا المميز
+          <div class="note">(حواوشي مع السلامي والميكس جبن)</div>
+        </div>
+        <div class="price">210</div>
+        <div class="en">
+          Corta Special Hawawshi
+          <div class="note">(Hawawshi with salami and mixed cheese)</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          صنيه 4 افراد
+          <div class="note">(كفته - شيش طاووق - كباب - مسحب - حواوشي - ارز بسمتي - شوربه لسان عصفور - خبز)</div>
+        </div>
+        <div class="price">2250</div>
+        <div class="en">
+          Tray for 4 People
+          <div class="note">(Kofta - Shish Tawook - Kebab - Musahab - Hawawshi - Basmati Rice - Orzo Soup - Bread)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Soup -->
+    <div class="category">
+      <div class="category-title">
+        <h2>شوربه | Soup</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row"><div class="ar">شوربه فراخ بالكريمه</div><div class="price">90</div><div class="en">Cream of Chicken Soup</div></div>
+      <div class="menu-row"><div class="ar">شوربه مشروم بالكريمه</div><div class="price">85</div><div class="en">Creamy Mushroom Soup</div></div>
+      <div class="menu-row"><div class="ar">شوربه فواكه البحر</div><div class="price">140</div><div class="en">Seafood Soup</div></div>
+      <div class="menu-row">
+        <div class="ar">
+          شوربه موسميه
+          <div class="note">(عدس - طماطم - بصل - لسان عصفور)</div>
+        </div>
+        <div class="price">70</div>
+        <div class="en">
+          Seasonal Soup
+          <div class="note">(Lentils - Tomatoes - Onions - Bird's tongue)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appetizers -->
+    <div class="category">
+      <div class="category-title">
+        <h2>مقبلات | Appetizers</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          فرايد موزاريلا
+          <div class="note">اصابع الموزاريلا الفرايد تقدم مع صوص من اختيارك</div>
+        </div>
+        <div class="price">95</div>
+        <div class="en">
+          Fried Mozzarella
+          <div class="note">Fried mozzarella sticks served with your choice of sauce</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          تشيكن وينجز
+          <div class="note">اجنحه الدجاج الكرسبي مع الباربيكيو صوص</div>
+        </div>
+        <div class="price">110</div>
+        <div class="en">
+          Chicken Wings
+          <div class="note">Crispy chicken wings with barbecue sauce</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          تشيكن استربس
+          <div class="note">اصابع الدجاج الكرسبي مع صوص من اختيارك</div>
+        </div>
+        <div class="price">120</div>
+        <div class="en">
+          Chicken Strips
+          <div class="note">Crispy chicken fingers with your choice of sauce</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          بطاطا حاره
+          <div class="note">مكعبات البطاطس المقليه مع الصوص الحار</div>
+        </div>
+        <div class="price">140</div>
+        <div class="en">
+          Spicy Potatoes
+          <div class="note">Fried potato cubes with hot sauce</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          ميكس مقبلات كورتا
+          <div class="note">فرايد موزاريلا - اسبرنج رول - فرايد مشروم - تشيكن وينجز - تشيكن استربس - بوم فريت</div>
+        </div>
+        <div class="price">180</div>
+        <div class="en">Corta Appetizers Mix</div>
+      </div>
+    </div>
+
+    <!-- Salad -->
+    <div class="category">
+      <div class="category-title">
+        <h2>سلاد | Salad</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          افوكادو شريمب سلاد
+          <div class="note">جمبري مشوي مع الافوكادو والخضروات وصوص المانجو</div>
+        </div>
+        <div class="price">210</div>
+        <div class="en">
+          Avocado Shrimp Salad
+          <div class="note">Grilled shrimp with avocado, vegetables, and mango dressing</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          تشيكن سيزر
+          <div class="note">مكعبات الكابوتشا مع صوص السيزر وشرائح الدجاج والبرميزان</div>
+        </div>
+        <div class="price">140</div>
+        <div class="en">
+          Chicken Caesar
+          <div class="note">Cabbage cubes with Caesar dressing, chicken strips, and Parmesan cheese</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          فتوش
+          <div class="note">قطع الخضروات الطازجه مع الخبز المقلي ودبس الرمان</div>
+        </div>
+        <div class="price">110</div>
+        <div class="en">
+          Fattoush
+          <div class="note">Fresh vegetable patties with fried bread and pomegranate molasses</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          كوب سلاد
+          <div class="note">شرائح الكابوتشا مع الدجاج المشوي والجبنه الشيدر والذره والفاصوليا وصوص الرانش</div>
+        </div>
+        <div class="price">140</div>
+        <div class="en">
+          Cup Salad
+          <div class="note">Cabbage slices with grilled chicken, cheddar cheese, corn, beans, and ranch dressing</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          تونه سلاد
+          <div class="note">قطع التونه مع الخضروات الطازجه وعصير الليمون وصوص الكوكتيل</div>
+        </div>
+        <div class="price">180</div>
+        <div class="en">
+          Tuna Salad
+          <div class="note">Tuna chunks with fresh vegetables, lemon juice, and cocktail dressing</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          جريك سلاد
+          <div class="note">قطع الخضروات الطازجه مع زيت الزيتون وعصير الليمون والجبنه البيضاء</div>
+        </div>
+        <div class="price">135</div>
+        <div class="en">
+          Greek Salad
+          <div class="note">Fresh vegetable dice with olive oil, lemon wedges, and white cheese</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          روكا سلاد
+          <div class="note">اوراق الجرجير مع المشروم وشرائح الطماطم والجبنه البرميزان والسويت كورن وجارليك بالميكس تشيز</div>
+        </div>
+        <div class="price">130</div>
+        <div class="en">
+          Rocca Salad
+          <div class="note">Arugula leaves with mushrooms, tomato slices, Parmesan cheese, sweetcorn, and garlic mixed cheese</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Oriental Breakfast -->
+    <div class="category">
+      <div class="category-title">
+        <h2>فطار شرقي | Oriental Breakfast</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          فطار شرقي
+          <div class="note">(فول - زيت زيتون - اومليت ساده - جبنه بالطماطم - طعميه)</div>
+        </div>
+        <div class="price">130</div>
+        <div class="en">
+          Oriental Breakfast
+          <div class="note">(Foul, olive oil, plain omelet, cheese with tomatoes, falafel)</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          فطار امريكان
+          <div class="note">(تشيز اومليت - سموك تركي - سموك بيف - جبنه شيدر - هوت دوج مكسيكان - توست)</div>
+        </div>
+        <div class="price">170</div>
+        <div class="en">
+          American Breakfast
+          <div class="note">(Cheese Omelette - Turkey Smoke - Beef Smoke - Cheddar Cheese - Mexican Hot Dog - Toast)</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          فطار اسبيشال
+          <div class="note">(اومليت اسبانيش - هوت دوج - بوم فريت - جبنه بالطماطم)</div>
+        </div>
+        <div class="price">145</div>
+        <div class="en">
+          Special Breakfast
+          <div class="note">(Spanish omelette - hot dog - pomme frit - cheese with tomato)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Make Your Breakfast -->
+    <div class="category">
+      <div class="category-title">
+        <h2>اصنع فطارك | Make Your Breakfast</h2>
+      </div>
+
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row"><div class="ar">فول اسكندراني</div><div class="price">65</div><div class="en">Alexandrian Fava Beans</div></div>
+      <div class="menu-row"><div class="ar">فول بالسجق</div><div class="price">90</div><div class="en">Fava Beans with Sausage</div></div>
+      <div class="menu-row"><div class="ar">فول زبدة - زيت</div><div class="price">60</div><div class="en">Fava Beans with Butter and Oil</div></div>
+      <div class="menu-row"><div class="ar">طعميه ساده</div><div class="price">40</div><div class="en">Plain Fava Beans</div></div>
+      <div class="menu-row"><div class="ar">طعميه محشيه</div><div class="price">45</div><div class="en">Stuffed Fava Beans</div></div>
+      <div class="menu-row"><div class="ar">اومليت ساده</div><div class="price">60</div><div class="en">Plain Omelette</div></div>
+      <div class="menu-row"><div class="ar">اومليت جبنه</div><div class="price">75</div><div class="en">Cheese Omelette</div></div>
+      <div class="menu-row"><div class="ar">اومليت اسبانيش</div><div class="price">65</div><div class="en">Spanish Omelette</div></div>
+      <div class="menu-row"><div class="ar">جبنه بيضاء بالطماطم</div><div class="price">60</div><div class="en">White Cheese with Tomatoes</div></div>
+    </div>
+
+    <div class="footer-note">
+      ALL PRICES ARE SUBJECT TO 12% SERVICE CHARGE &amp; 14% VAT
+    </div>
+  </div>
+</body>
+</html>

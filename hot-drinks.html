@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>المشروبات الساخنة | ليالي كافيه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #c49a6c;
+      --primary-dark: #a67c52;
+      --dark: #1a1a1a;
+      --light: #f8f5f1;
+      --card: #ffffff;
+      --border: #e8dfd6;
+      --muted: #7a6f66;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 70px 20px 50px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .page-header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .menu-card {
+      background: var(--card);
+      border-radius: 22px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.07);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .menu-head {
+      display: grid;
+      grid-template-columns: 1fr 130px 1fr;
+      align-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 18px 24px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .menu-head .ar {
+      text-align: right;
+    }
+
+    .menu-head .price {
+      text-align: center;
+    }
+
+    .menu-head .en {
+      text-align: left;
+      direction: ltr;
+    }
+
+    .menu-row {
+      display: grid;
+      grid-template-columns: 1fr 130px 1fr;
+      align-items: center;
+      padding: 18px 24px;
+      border-bottom: 1px solid #f0e7de;
+      transition: 0.25s;
+    }
+
+    .menu-row:hover {
+      background: #fcfaf7;
+    }
+
+    .menu-row:last-child {
+      border-bottom: none;
+    }
+
+    .menu-row .ar {
+      text-align: right;
+      font-size: 1.06rem;
+      font-weight: 600;
+    }
+
+    .menu-row .price {
+      text-align: center;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .menu-row .en {
+      text-align: left;
+      direction: ltr;
+      font-size: 1rem;
+      color: #3f3a36;
+      font-weight: 500;
+    }
+
+    .note {
+      margin-top: 4px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 28px;
+      padding: 18px 20px;
+      background: #efe6dc;
+      color: #5e4b3f;
+      border-radius: 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 28px;
+      text-decoration: none;
+      color: var(--primary-dark);
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .back-link:hover {
+      color: var(--dark);
+    }
+
+    @media (max-width: 768px) {
+      .menu-head,
+      .menu-row {
+        grid-template-columns: 1fr 85px 1fr;
+        gap: 10px;
+        padding: 16px 14px;
+      }
+
+      .menu-row .ar,
+      .menu-row .en,
+      .menu-row .price {
+        font-size: 0.92rem;
+      }
+
+      .note {
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .menu-head,
+      .menu-row {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .menu-head .ar,
+      .menu-head .price,
+      .menu-head .en,
+      .menu-row .ar,
+      .menu-row .price,
+      .menu-row .en {
+        text-align: center;
+      }
+
+      .menu-row .en {
+        direction: ltr;
+      }
+
+      .menu-head {
+        display: none;
+      }
+
+      .menu-row {
+        padding: 18px 16px;
+      }
+
+      .menu-row .price {
+        margin: 6px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <a href="index.html" class="back-link">← الرجوع للرئيسية</a>
+
+    <div class="page-header">
+      <h1>المشروبات الساخنة</h1>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-head">
+        <div class="ar">العربي</div>
+        <div class="price">السعر</div>
+        <div class="en">English</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">هوت شوكلت</div>
+        <div class="price">95</div>
+        <div class="en">Hot Chocolate</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">هوت شوكلت براونز</div>
+        <div class="price">125</div>
+        <div class="en">Hot Chocolate Browns</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">هوت شوكلت مارشملو</div>
+        <div class="price">105</div>
+        <div class="en">Hot Chocolate Marshmallow</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">امريكان كوفى</div>
+        <div class="price">85</div>
+        <div class="en">American Coffee</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">فلت وايت</div>
+        <div class="price">90</div>
+        <div class="en">Flat White</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">كورتا دو</div>
+        <div class="price">80</div>
+        <div class="en">Corta do</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          اعشاب من اختيارك
+          <div class="note">(ينسون - نعناع - قرفة - جنزبيل)</div>
+        </div>
+        <div class="price">49</div>
+        <div class="en">
+          Herbs of Your Choice
+          <div class="note">(Anise - Mint - Cinnamon - Ginger)</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">افوكادو ايس كريم اسبرسو</div>
+        <div class="price">115</div>
+        <div class="en">Avocato Ice Cream Espresso</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">حمص (موسمى)</div>
+        <div class="price">70</div>
+        <div class="en">Hummus (Seasonal)</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">شاى بارد</div>
+        <div class="price">60</div>
+        <div class="en">Refrigerator Tea</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">اسبرسو سنجل</div>
+        <div class="price">60</div>
+        <div class="en">Single Espresso</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">اسبرسو دبل</div>
+        <div class="price">70</div>
+        <div class="en">Double Espresso</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">لاتيه</div>
+        <div class="price">90</div>
+        <div class="en">Latte</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">سبانش لاتيه</div>
+        <div class="price">105</div>
+        <div class="en">Spanish Latte</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">لاتيه لوتس</div>
+        <div class="price">105</div>
+        <div class="en">Lotus Latte</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">كابتشينو</div>
+        <div class="price">95</div>
+        <div class="en">Cappuccino</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">موكا</div>
+        <div class="price">90</div>
+        <div class="en">Mocha</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">نسكافيه</div>
+        <div class="price">75</div>
+        <div class="en">Nescafe</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">ميكاتو سنجل</div>
+        <div class="price">65</div>
+        <div class="en">Single Maccato</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">ميكاتو دبل</div>
+        <div class="price">75</div>
+        <div class="en">Double Maccato</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">شاى احمد تى احمر</div>
+        <div class="price">50</div>
+        <div class="en">Ahmed Tea Red Tea</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">شاى اخضر</div>
+        <div class="price">50</div>
+        <div class="en">Green Tea</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          شاى فلفر
+          <div class="note">(قرنفل - خوخ - فراوله - كراك)</div>
+        </div>
+        <div class="price">65</div>
+        <div class="en">
+          Flavor Tea
+          <div class="note">(Clove, Peach, Strawberry, or Crack)</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">قهوه تركى</div>
+        <div class="price">60</div>
+        <div class="en">Turkish Coffee</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">قهوه تركى دبل</div>
+        <div class="price">70</div>
+        <div class="en">Double Turkish Coffee</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">قهوه فرنساوى</div>
+        <div class="price">75</div>
+        <div class="en">French Coffee</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">قهوه بندق</div>
+        <div class="price">85</div>
+        <div class="en">Hazelnut Coffee</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">
+          كوكتيل اعشاب
+          <div class="note">(عصير برتقال - جنزبيل - ليمون - نعناع - عسل)</div>
+        </div>
+        <div class="price">85</div>
+        <div class="en">
+          Herbal Cocktail
+          <div class="note">(Orange Juice - Ginger - Lemon - Mint - Honey)</div>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">هوت سيدر</div>
+        <div class="price">70</div>
+        <div class="en">Hot Cider</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">سحلب مكسرات</div>
+        <div class="price">80</div>
+        <div class="en">Sahlab with Nuts</div>
+      </div>
+
+      <div class="menu-row">
+        <div class="ar">سحلب فواكه (موز - تفاح)</div>
+        <div class="price">95</div>
+        <div class="en">Fruit Sahlab (Banana - Apple)</div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      ALL PRICES ARE SUBJECT TO 12% SERVICE CHARGE &amp; 14% VAT
+    </div>
+  </div>
+</body>
+</html>
